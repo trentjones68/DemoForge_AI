@@ -4,8 +4,10 @@ export function supabaseConfig() {
   return url && publishableKey ? { url, publishableKey } : null;
 }
 
+// The preview runs DemoForge in a cross-site iframe, where browsers drop SameSite=Lax
+// cookies. SameSite=None requires Secure, which localhost also accepts.
 export const authCookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
+  secure: true,
+  sameSite: "none" as const,
 };

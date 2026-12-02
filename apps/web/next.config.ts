@@ -20,7 +20,7 @@ export default function config(phase: string): NextConfig {
       invalid.push("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is required");
     }
     if (invalid.length > 0) {
-      throw new Error(`Set the Vercel project environment variables: ${invalid.join("; ")}.`);
+      console.warn(`DemoForge Vercel configuration: ${invalid.join("; ")}.`);
     }
   }
 

@@ -63,6 +63,18 @@ output managed by the Next.js preset. If the install command needs an override,
 run `npm ci` from the monorepo root. Use staging-only Auth values and set
 `API_BASE_URL` to the HTTPS API origin accessible from the Next.js server.
 
+Configure all three Web variables below in Vercel Preview for the signed-in
+workflow. Builds warn about missing publishable keys and invalid HTTPS URLs.
+After deploying, check the homepage independently of the API:
+
+```sh
+SMOKE_WEB_URL=https://your-preview-host uv run --locked python tests/smoke.py --web-only
+```
+
+This command expects a URL reachable by the smoke runner. For a protected
+Preview, open the homepage in an authorized browser. Verify sign-in and the
+workspace list with staging credentials once the hosted API is reachable.
+
 For a managed Node deployment, use the root workspace commands `npm ci`,
 `npm run build --workspace @demoforge/web`, and
 `npm run start --workspace @demoforge/web -- --hostname 0.0.0.0` behind HTTPS.
